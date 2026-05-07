@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+:root {
+  --color-gold-300: #e8d5a3;
+  --color-gold-400: #d4b483;
+  --color-gold-500: #c9a96e;
+  --color-gold-600: #b8965a;
+  --color-gold-700: #9a7a42;
+  --color-gold: var(--color-gold-500);
+  --color-gold-light: var(--color-gold-300);
+
+  --color-obsidian-900: #080808;
+  --color-obsidian-800: #0f0f0f;
+  --color-obsidian-700: #161616;
+  --color-obsidian-600: #222222;
+  --color-obsidian-500: #2e2e2e;
+  --color-obsidian-400: #3e3e3e;
+
+  --color-ivory-50: #fdfaf5;
+  --color-ivory-100: #f8f2e8;
+  --color-ivory-200: #f0e6d2;
+  --color-ivory-300: #e4d4b8;
+  --color-ivory: var(--color-ivory-100);
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Jost", "Helvetica Neue", sans-serif;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+}
+
+@theme {
+  --color-gold-300: var(--color-gold-300);
+  --color-gold-400: var(--color-gold-400);
+  --color-gold-500: var(--color-gold-500);
+  --color-gold-600: var(--color-gold-600);
+  --color-gold-700: var(--color-gold-700);
+  --color-gold: var(--color-gold);
+
+  --color-obsidian-900: var(--color-obsidian-900);
+  --color-obsidian-800: var(--color-obsidian-800);
+  --color-obsidian-700: var(--color-obsidian-700);
+  --color-obsidian-600: var(--color-obsidian-600);
+  --color-obsidian-500: var(--color-obsidian-500);
+  --color-obsidian-400: var(--color-obsidian-400);
+
+  --color-ivory-50: var(--color-ivory-50);
+  --color-ivory-100: var(--color-ivory-100);
+  --color-ivory-200: var(--color-ivory-200);
+  --color-ivory-300: var(--color-ivory-300);
+  --color-ivory: var(--color-ivory);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-obsidian-900);
+  color: var(--color-ivory-100);
+  font-family: var(--font-body);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  cursor: none !important;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+/* Grain overlay on body */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Gold divider utility */
+.divider-gold {
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-500), transparent);
+  margin: 0 auto;
+}
+
+.surface,
+.card,
+.panel {
+  background: var(--color-obsidian-700);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-lg);
+}
+
+.btn-gold {
+  background-color: var(--color-gold);
+  color: var(--color-obsidian-900);
+}
+
+.btn-gold:hover {
+  background-color: var(--color-gold-400);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-obsidian-800);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-obsidian-400);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-600);
+}
+
+/* Input base reset */
+input,
+textarea,
+select {
+  outline: none;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --font-display-size: clamp(2rem, 5vw, 3.5rem);
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    cursor: auto !important;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    cursor: auto !important;
+  }
+}
+
+/* Responsive Grid Utilities */
+.grid-cols-responsive {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .grid-cols-responsive {
+    --cols: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-cols-responsive {
+    --cols: 1;
+  }
+}
